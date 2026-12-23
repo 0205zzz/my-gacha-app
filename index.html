@@ -457,6 +457,45 @@ window.cloudDeleteItem = async function(collectionName, itemId) {
     console.error(e);
   }
 };
+
+// =====================================
+// Google 登入與登出
+// =====================================
+
+window.handleGoogleLogin = async function() {
+  const btn = document.getElementById("btn-g-auth");
+  const originalHTML = btn.innerHTML;
+
+  try {
+    btn.disabled = true;
+    btn.innerText = "正在連接 Google...";
+
+    await signInWithPopup(auth, provider);
+
+  } catch (error) {
+    console.error("Google 登入失敗：", error);
+
+    alert(
+      "Google 登入失敗：\n" +
+      error.code + "\n" +
+      error.message
+    );
+
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = originalHTML;
+  }
+};
+
+window.handleGoogleLogout = async function() {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    console.error("Google 登出失敗：", error);
+    alert("Google 登出失敗：\n" + error.message);
+  }
+};
+  
 </script>
 
 <script>
